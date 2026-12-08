@@ -1,0 +1,4 @@
+/books/*/book.json
+  Cache-Control: no-cache
+/books/index.json
+  Cache-Control: no-cache
