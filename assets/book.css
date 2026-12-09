@@ -154,8 +154,8 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .dl .ln{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;align-items:center;min-height:38px}
 .lnm{font-size:13px;font-weight:700}
 .lt{position:relative;height:30px;border-bottom:1px dotted var(--line)}
-.sp{position:absolute;top:2px;height:20px;border-radius:3px;overflow:hidden}
-.sp em{font-style:normal;font-size:12px;padding-left:5px;white-space:nowrap;line-height:20px}
+.lt .sp{position:absolute;top:2px;height:20px;border-radius:3px;overflow:hidden}
+.lt .sp em{font-style:normal;font-size:12px;padding-left:5px;white-space:nowrap;line-height:20px}
 .dt{position:absolute;top:24px;width:8px;height:8px;margin-left:-4px;border-radius:50%}
 .dax{position:relative;height:20px;margin-left:calc(3em + 10px)}
 .dax span{position:absolute;top:2px;font-size:12px;color:var(--mute);transform:translateX(-50%)}
@@ -240,3 +240,24 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .back{margin:0 0 6px;font-size:13px}
 .back a{color:#d8dbe0;text-decoration:none}
 .back a:hover{text-decoration:underline}
+/* calculus-race 双轨时间轴 */
+.cr{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px 10px}
+.cr-lane{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;min-height:36px}
+.cr-nm{font-size:13px;font-weight:700}
+.cr-tr{position:relative;height:24px;border-bottom:1px dotted var(--line)}
+.cr-mid .cr-tr{border-bottom:0;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.cr-dot{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--card);padding:0;cursor:pointer}
+.cr-dot.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 55%,transparent)}
+.cr-dot:focus-visible{outline:2px solid var(--gold)}
+.cr-key{top:2px;width:20px;height:20px;margin-left:-10px;background:var(--gold);transform:rotate(45deg);border-radius:3px}
+.cr-kl{position:absolute;top:-16px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#7d6a45}
+.cr-ax,.cr-zones{position:relative;height:22px;margin-left:calc(5.5em + 10px)}
+.cr-ax span{position:absolute;top:4px;font-size:12px;color:var(--mute);transform:translateX(-50%)}
+.cr-zones span{position:absolute;top:2px;height:18px;font-size:11.5px;color:var(--mute);text-align:center;border-top:2px solid var(--line);white-space:nowrap;overflow:hidden}
+.cr-list{margin-top:10px}
+.cr-row{display:grid;grid-template-columns:3.2em 5em minmax(0,1fr);gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;border-radius:6px;cursor:pointer}
+.cr-row.on{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.cr-row b{font-family:"Noto Serif SC",serif}
+.cr-side{color:var(--mute);font-size:12px;padding-top:1px}
+.cr-row p{margin:0}
+@media(max-width:600px){.cr-lane{grid-template-columns:4.2em minmax(0,1fr)}.cr-ax,.cr-zones{margin-left:calc(4.2em + 10px)}.cr-zones{display:none}.cr-row{grid-template-columns:3em minmax(0,1fr)}.cr-side{display:none}}

@@ -87,3 +87,43 @@ WIDGETS['duo-uk-fr'] = function (el) {
     { n: '科学', c: '#c4a46a', spans: [[1642, 1727, '牛顿']], dots: [[1660, '皇家学会'], [1666, '法国科学院'], [1687, '《原理》'], [1703, '牛顿任会长']] }];
   el.innerHTML = `<div class="duo"><div class="dl">${lanes.map(l => `<div class="ln"><span class="lnm">${l.n}</span><div class="lt">${l.spans.map(s => `<span class="sp" style="left:${pc(s[0])};width:calc(${pc(s[1])} - ${pc(s[0])});background:color-mix(in srgb,${l.c} 22%,transparent);border-left:2px solid ${l.c}" title="${s[0]}—${s[1]} ${s[2]}">${s[1] - s[0] >= 8 ? `<em>${s[2]}</em>` : ''}</span>`).join('')}${l.dots.map(d => `<span class="dt" style="left:${pc(d[0])};background:${l.c}" title="${d[0]} ${d[1]}"></span>`).join('')}</div></div>`).join('')}<div class="dax">${[1640, 1660, 1680, 1700, 1720].map(y => `<span style="left:${pc(y)}">${y}</span>`).join('')}</div></div></div>`;
 };
+
+/* ---------- calculus-race：微积分优先权之争，牛顿方 / 莱布尼茨方双轨时间轴 ---------- */
+WIDGETS['calculus-race'] = function (el) {
+  const A = 1660, B = 1730, pc = y => ((y - A) / (B - A) * 100).toFixed(2) + '%';
+  const N = '#b07d6e', L = '#7f92a3', X = '#c4a46a';
+  const ev = [
+    { y: 1665, s: 'n', t: '奇迹年：发明流数法', d: '为了计算月球轨道发明流数法，但没有发表。', b: 1 },
+    { y: 1669, s: 'n', t: '《分析学》手稿', d: '只在少数人之间传阅，没有正式发表。', b: 0 },
+    { y: 1672, s: 'l', t: '到巴黎，随惠更斯学数学', d: '以外交官身份到巴黎，四年间数学突飞猛进。', b: 1 },
+    { y: 1673, s: 'l', t: '访问伦敦', d: '在皇家学会展示计算器，结识学会秘书奥登堡。', b: 1 },
+    { y: 1675, s: 'l', t: '独立发明微积分', d: '从几何学的切线和面积问题出发，设计出 ∫ 和 dx 符号。', b: 1 },
+    { y: 1676, s: 'x', t: '两封信：「前函」「后函」', d: '经奥登堡转交，牛顿只留下一串字母密码；莱布尼茨回信给出细节，再没收到回复。作者称之为定时炸弹。', b: 1, key: 1 },
+    { y: 1684, s: 'l', t: '率先发表微分论文', d: '莱比锡《学术论文集》，第一篇公开发表的微积分文献，没有提牛顿。', b: 1 },
+    { y: 1687, s: 'n', t: '《原理》出版', d: '第二卷提到 10 年前的通信，暗示自己在先。', b: 1 },
+    { y: 1693, s: 'n', t: '沃利斯为牛顿助阵', d: '出书公开两封信，暗示莱布尼茨从信中得到启发。', b: 1 },
+    { y: 1696, s: 'l', t: '伯努利兄弟、洛必达', d: '用莱布尼茨的方法做出大量成果；洛必达出版第一本微积分教科书。', b: 1 },
+    { y: 1697, s: 'x', t: '最速降线挑战', d: '约翰·伯努利向全欧出题，牛顿一夜解出、匿名寄回：「从他的利爪，认出了这头狮子。」', b: 1 },
+    { y: 1699, s: 'n', t: '第一次公开指控抄袭', d: '牛顿的追随者法蒂奥发难。', b: 0 },
+    { y: 1704, s: 'l', t: '匿名书评反击', d: '牛顿把流数法附在《光学》后发表；莱布尼茨匿名写书评，暗示牛顿借鉴了自己。', b: 0 },
+    { y: 1708, s: 'n', t: '凯尔指控', d: '牛顿派的凯尔在学会会刊上指控莱布尼茨抄袭。', b: 0 },
+    { y: 1711, s: 'l', t: '向皇家学会申诉', d: '莱布尼茨要求学会主持公道。', b: 0 },
+    { y: 1712, s: 'x', t: '皇家学会裁定牛顿在先', d: '报告初稿出自牛顿之手，委员会几乎都是牛顿的门人挚友，哈雷在其中。', b: 1, key: 1 },
+    { y: 1713, s: 'l', t: '匿名传单反击', d: '与伯努利一起通报全欧，攻击牛顿追名逐利，也提到他对胡克、弗兰斯蒂德的打压。', b: 1 },
+    { y: 1714, s: 'l', t: '被拒于伦敦门外', d: '帮乔治一世继承英国王位，却因这场争论不被允许随行到伦敦。', b: 1 },
+    { y: 1716, s: 'l', t: '孤立中去世', d: '与克拉克的论战未完，没有君主吊唁，无人参加葬礼。', b: 1 },
+    { y: 1726, s: 'n', t: '《原理》第三版删去其名', d: '莱布尼茨的名字被全面删除。', b: 1 },
+    { y: 1727, s: 'n', t: '牛顿去世', d: '临终前还得意地谈起自己的反击。', b: 1 }];
+  const col = s => s == 'n' ? N : s == 'l' ? L : X;
+  const lane = s => ev.map((e, i) => e.s == s ? `<button class="cr-dot" data-i="${i}" style="left:${pc(e.y)};background:${col(e.s)}" title="${e.y} ${e.t}" aria-label="${e.y} ${e.t}"></button>` : '').join('');
+  el.innerHTML = `<div class="cr">
+   <div class="cr-lane"><span class="cr-nm" style="color:${N}">牛顿方</span><div class="cr-tr">${lane('n')}</div></div>
+   <div class="cr-lane cr-mid"><span class="cr-nm" style="color:#7d6a45">交汇</span><div class="cr-tr">${ev.map((e, i) => e.s == 'x' ? `<button class="cr-dot cr-key" data-i="${i}" style="left:${pc(e.y)}" title="${e.y} ${e.t}" aria-label="${e.y} ${e.t}"></button><span class="cr-kl" style="left:${pc(e.y)}">${e.y}</span>` : '').join('')}</div></div>
+   <div class="cr-lane"><span class="cr-nm" style="color:${L}">莱布尼茨方</span><div class="cr-tr">${lane('l')}</div></div>
+   <div class="cr-ax">${[1660, 1670, 1680, 1690, 1700, 1710, 1720, 1730].map(y => `<span style="left:${pc(y)}">${y}</span>`).join('')}</div>
+   <div class="cr-zones"><span style="left:${pc(1665)};width:calc(${pc(1676)} - ${pc(1665)})">各自发明</span><span style="left:${pc(1684)};width:calc(${pc(1710)} - ${pc(1684)})">发表与暗战</span><span style="left:${pc(1711)};width:calc(${pc(1727)} - ${pc(1711)})">裁决与清算</span></div>
+  </div>
+  <div class="cr-list">${ev.map((e, i) => `<div class="cr-row" data-i="${i}"><b style="color:${e.s == 'x' ? '#7d6a45' : col(e.s)}">${e.y}</b><span class="cr-side">${e.s == 'n' ? '牛顿方' : e.s == 'l' ? '莱布尼茨方' : '交汇'}</span><p><strong>${e.t}</strong>　${e.d}<span class="tg ${e.b ? 'bk' : 'sp'}">${e.b ? '书中' : '补充'}</span></p></div>`).join('')}</div>`;
+  const pick = i => { el.querySelectorAll('.cr-row').forEach(r => r.classList.toggle('on', r.dataset.i == i)); el.querySelectorAll('.cr-dot').forEach(d => d.classList.toggle('on', d.dataset.i == i)); const r = el.querySelector(`.cr-row[data-i="${i}"]`); if (r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) };
+  el.addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) pick(d.dataset.i) });
+};
