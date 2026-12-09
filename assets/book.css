@@ -261,3 +261,19 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .cr-side{color:var(--mute);font-size:12px;padding-top:1px}
 .cr-row p{margin:0}
 @media(max-width:600px){.cr-lane{grid-template-columns:4.2em minmax(0,1fr)}.cr-ax,.cr-zones{margin-left:calc(4.2em + 10px)}.cr-zones{display:none}.cr-row{grid-template-columns:3em minmax(0,1fr)}.cr-side{display:none}}
+/* 人物索引 */
+.pp-tools{display:flex;align-items:center;gap:12px;margin-top:16px}
+.pp-tools input{flex:1;max-width:30em;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pp-tools input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.pp-n{font-size:13px;color:var(--mute)}
+.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pp h4{font-family:"Noto Serif SC",serif;font-size:16px;margin:0}
+.pp .tag{margin-top:0}
+.pp .yr{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.pp ul{margin:8px 0 0;padding-left:1.1em;font-size:13px}
+.pp li{margin:2px 0}
+.pp-r{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+.pp-r em{font-style:normal;color:var(--mute)}
+@media(max-width:640px){.pp-grid{grid-template-columns:minmax(0,1fr)}}

@@ -21,3 +21,6 @@
 | 我的问题 | `<div class="qs"><div><b>标题</b>问题</div></div>` |
 
 互动组件：`orbit`（行星轨道）、`voyage`（大航海航线图）、`duo-uk-fr`（1640—1730 英法对照轴）。
+
+## 人物索引
+`book.json` 的 `people` 数组：`{n 名字, y 生卒, ch 章节 id, t 一句定位, d [贡献…], r 关系}`。每读完一章，把新出场的人物补进去；`chapters` 里 `type: "people"` 的标签会自动生成可搜索的人物页。

@@ -79,6 +79,26 @@
     draw();
   }
 
+  /* ---------- 人物索引 ---------- */
+  function renderPeople(s) {
+    const ppl = book.people || [], chs = book.chapters.filter(c => c.file);
+    s.innerHTML = `<div class="head"><h2>人物索引</h2><span>${ppl.length} 人 · 按章节排列，随阅读增加</span></div>
+     <p class="q">忘了某个人做过什么，就到这里搜。每张卡片：一句定位、主要贡献、和谁有关。</p>
+     <div class="pp-tools"><input type="search" id="pp-q" placeholder="搜人名或关键词，比如：笛卡儿、微积分、望远镜" aria-label="搜索人物"><span class="pp-n"></span></div>
+     <div class="pp-body"></div>`;
+    const body = s.querySelector('.pp-body'), q = s.querySelector('#pp-q'), cnt = s.querySelector('.pp-n');
+    const card = p => `<article class="pp"><div class="pp-h"><h4>${esc(p.n)}</h4><span class="tag">${esc(p.t)}</span></div><span class="yr">${esc(p.y)}</span><ul>${p.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.r ? `<p class="pp-r"><em>关系：</em>${esc(p.r)}</p>` : ''}</article>`;
+    const draw = () => {
+      const k = q.value.trim().toLowerCase();
+      const hit = p => !k || [p.n, p.t, p.y, p.r, ...p.d].join(' ').toLowerCase().includes(k);
+      let n = 0;
+      body.innerHTML = chs.map(c => { const list = ppl.filter(p => p.ch == c.id && hit(p)); n += list.length; return list.length ? `<h3 class="sub">${esc(c.no)} · ${esc(c.name)}</h3><div class="pp-grid">${list.map(card).join('')}</div>` : '' }).join('') || '<p class="src" style="margin-top:20px">没有找到，换个关键词试试。</p>';
+      cnt.textContent = k ? `找到 ${n} 人` : '';
+    };
+    q.addEventListener('input', draw);
+    draw();
+  }
+
   /* ---------- 章节片段 ---------- */
   async function renderChapter(c, s) {
     try { s.innerHTML = await (await fetch(base + c.file, { cache: 'no-cache' })).text() }
@@ -93,7 +113,7 @@
   async function ensure(id) {
     if (loaded[id]) return; loaded[id] = true;
     const c = book.chapters.find(x => x.id == id), s = sections[id];
-    if (c.type == 'plan') renderPlan(s); else if (c.type == 'timeline') renderTimeline(s); else await renderChapter(c, s);
+    if (c.type == 'plan') renderPlan(s); else if (c.type == 'timeline') renderTimeline(s); else if (c.type == 'people') renderPeople(s); else await renderChapter(c, s);
   }
   const tabs = root.querySelector('.tabs');
   const storeKey = 'read:' + book.slug + ':tab';
