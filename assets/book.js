@@ -34,7 +34,7 @@
     const pad = n => String(n).padStart(2, '0'), key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
     const parse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d) };
     const T = key(new Date());
-    const chip = p => { if (p[1] == 'read') { const id = link[p[2]]; return id ? `<a class="chip" href="#${id}" style="background:${col[p[2]]}">${esc(p[2])}</a>` : `<span class="chip" style="background:${col[p[2]] || '#ccc'}">${esc(p[2])}</span>` } return `<span class="chip ${p[1] == 'voice' ? 'v' : 't'}" title="${esc(p[2])}">${p[1] == 'voice' ? '🎧 语音讲解' : '讨论'}</span>` };
+    const chip = p => { if (p[1] == 'read') { const id = link[p[2]]; return id ? `<a class="chip" href="#${id}" style="background:${col[p[2]]}">${esc(p[3] || p[2])}</a>` : `<span class="chip" style="background:${col[p[2]] || '#ccc'}">${esc(p[3] || p[2])}</span>` } return `<span class="chip ${p[1] == 'voice' ? 'v' : 't'}" title="${esc(p[2])}">${p[1] == 'voice' ? '🎧 语音讲解' : '讨论'}</span>` };
     const order = [...new Set(plan.filter(p => p[1] == 'read').map(p => p[2]))];
     const days = c => plan.filter(p => p[1] == 'read' && p[2] == c).map(p => p[0]);
     const first = plan[0][0], last = plan[plan.length - 1][0];
