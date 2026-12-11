@@ -132,15 +132,28 @@ WIDGETS['calculus-race'] = function (el) {
 WIDGETS.jianmap = function (el) {
   const sec = el.closest('section') || document, cap = el.querySelector('.jcap');
   const rows = [...sec.querySelectorAll('.jt tbody tr')], dots = [...el.querySelectorAll('.s')];
+  const yr = (d, v) => d.includes('年') ? d + v : d + ' 年' + v;
   function pick(i, scroll) {
     dots.forEach(d => d.classList.toggle('on', d.dataset.i == i));
     rows.forEach(r => r.classList.toggle('on', r.dataset.i == i));
     const r = rows.find(r => r.dataset.i == i); if (!r) return;
     const c = r.children;
-    cap.innerHTML = `<b>${i}. ${c[1].querySelector('b').textContent}</b>　${c[1].querySelector('span').textContent} · ${c[2].textContent} 年发掘 · 内容 ${c[3].textContent}<br>${c[4].textContent}`;
+    cap.innerHTML = `<b>${i}. ${c[1].querySelector('b').textContent}</b>　${c[1].querySelector('span').textContent} · ${yr(c[2].textContent, '发掘')} · 内容 ${c[3].textContent}<br>${c[4].textContent}`;
     dots.filter(d => d.dataset.i == i).forEach(g => g.parentNode.appendChild(g));
+    el.querySelectorAll('.jtip').forEach(t => t.remove());
+    dots.filter(d => d.dataset.i == i && !d.classList.contains('mini')).forEach(g => {
+      const fig = g.closest('.jfig'), c0 = g.querySelectorAll('circle'), m = c0[c0.length - 1].getBoundingClientRect(), f = fig.getBoundingClientRect();
+      const t = document.createElement('div'); t.className = 'jtip';
+      t.innerHTML = `<b>${c[1].querySelector('b').textContent}</b><span>${c[1].querySelector('span').textContent} · ${yr(c[2].textContent, '出土')}</span>`;
+      fig.appendChild(t);
+      const x = m.left + m.width / 2 - f.left, y = m.top - f.top, w = t.offsetWidth;
+      t.style.left = Math.max(4, Math.min(f.width - w - 4, x - w / 2)) + 'px';
+      const below = y - t.offsetHeight - 6 < 0;
+      t.style.top = (below ? y + m.height + 6 : y - t.offsetHeight - 6) + 'px';
+    });
     if (scroll == 'map') el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   dots.forEach(d => { d.addEventListener('click', () => pick(d.dataset.i)); d.addEventListener('keydown', e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); pick(d.dataset.i) } }) });
   rows.forEach(r => r.addEventListener('click', () => pick(r.dataset.i, 'map')));
+  el.addEventListener('click', e => { if (!e.target.closest('.s')) el.querySelectorAll('.jtip').forEach(t => t.remove()) });
 };

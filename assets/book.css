@@ -328,3 +328,7 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .jfig .s.on circle:not(.pt){stroke:var(--ink);stroke-width:2}
 .jfig .ct{font-size:11px;fill:var(--mute)}
 .jfig .pv{font-size:22px;fill:light-dark(#cfc8bb,#4d545c);font-family:"Noto Serif SC",serif;letter-spacing:6px}
+.jfig{position:relative}
+.jtip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:light-dark(#fff,#222);border-radius:6px;padding:5px 9px;font-size:12.5px;line-height:1.45;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.jtip b{display:block;font-weight:600}
+.jtip span{opacity:.85;font-size:12px}
