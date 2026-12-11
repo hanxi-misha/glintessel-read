@@ -3,3 +3,7 @@
 /books/index.json
   Cache-Control: no-cache
   Access-Control-Allow-Origin: *
+/books/*/*.html
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: no-cache
