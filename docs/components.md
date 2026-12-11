@@ -21,6 +21,7 @@
 | 思维导图（我的梳理） | `<div class="mm"><p class="root">中心问题</p><div class="mmb"><div><b>分支</b><ul><li>…<ul><li>…</li></ul></li></ul></div></div></div>` |
 | 表格（时间线等） | `<table class="tbl"><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>` |
 | 简牍出土地图 | `<div class="jmap" data-widget="jianmap">` 内含 `.jleg` 图例、`.jfig` 里的 SVG（`g.s[data-i]` 为点）、`.jcap`；配合 `table.tbl.jt` 的 `tr[data-i]`。由 `python3 tools/jianmap.py` 生成 books/qin-mi/jian.html（数据在 tools/jianmap-sites.json） |
+| 可放大的图片 | `<figure class="mapimg" data-widget="zoomimg"><a href="大图.jpg"><img src="小图.jpg" alt="…"></a><figcaption>出处</figcaption></figure>`，点开为页面内看图器（滚轮/双指缩放、拖动、Esc 关闭） |
 | 我的问题 | `<div class="qs"><div><b>标题</b>问题</div></div>` |
 
 互动组件：`orbit`（行星轨道）、`voyage`（大航海航线图）、`duo-uk-fr`（1640—1730 英法对照轴）。
