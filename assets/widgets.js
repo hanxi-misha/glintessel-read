@@ -127,3 +127,20 @@ WIDGETS['calculus-race'] = function (el) {
   const pick = i => { el.querySelectorAll('.cr-row').forEach(r => r.classList.toggle('on', r.dataset.i == i)); el.querySelectorAll('.cr-dot').forEach(d => d.classList.toggle('on', d.dataset.i == i)); const r = el.querySelector(`.cr-row[data-i="${i}"]`); if (r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) };
   el.addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) pick(d.dataset.i) });
 };
+
+/* ---------- jianmap：简牍出土地图，点地图编号或表格行，两边对应高亮 ---------- */
+WIDGETS.jianmap = function (el) {
+  const sec = el.closest('section') || document, cap = el.querySelector('.jcap');
+  const rows = [...sec.querySelectorAll('.jt tbody tr')], dots = [...el.querySelectorAll('.s')];
+  function pick(i, scroll) {
+    dots.forEach(d => d.classList.toggle('on', d.dataset.i == i));
+    rows.forEach(r => r.classList.toggle('on', r.dataset.i == i));
+    const r = rows.find(r => r.dataset.i == i); if (!r) return;
+    const c = r.children;
+    cap.innerHTML = `<b>${i}. ${c[1].querySelector('b').textContent}</b>　${c[1].querySelector('span').textContent} · ${c[2].textContent} 年发掘 · 内容 ${c[3].textContent}<br>${c[4].textContent}`;
+    dots.filter(d => d.dataset.i == i).forEach(g => g.parentNode.appendChild(g));
+    if (scroll == 'map') el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  dots.forEach(d => { d.addEventListener('click', () => pick(d.dataset.i)); d.addEventListener('keydown', e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); pick(d.dataset.i) } }) });
+  rows.forEach(r => r.addEventListener('click', () => pick(r.dataset.i, 'map')));
+};

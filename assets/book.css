@@ -294,3 +294,37 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .tbl td:nth-child(-n+3){white-space:nowrap;color:var(--mute)}
 .tbl td:first-child{font-weight:600;color:var(--ink)}
 @media(max-width:700px){.tbl{font-size:12px}.tbl th,.tbl td{padding:6px 4px}}
+/* 简牍出土地图（jianmap） */
+.jmap{margin-top:14px;background:var(--blank);border-radius:10px;padding:12px}
+.jleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute)}
+.jleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.jfig svg{display:block;width:100%;height:auto;margin-top:6px}
+.jfig .land{fill:light-dark(#e6e2da,#3a3f45);stroke:light-dark(#c9c3b8,#555c64);stroke-width:.5}
+.jfig .inset{fill:none;stroke:light-dark(#c9c3b8,#555c64);stroke-width:.8}
+.jfig .il{font-size:10px;fill:var(--mute);text-anchor:middle}
+.jfig .s{cursor:pointer;outline:none}
+.jfig .s line{stroke:var(--mute);stroke-width:.7}
+.jfig .s text{font-size:9.5px;font-weight:600;fill:#fff;text-anchor:middle;pointer-events:none}
+.jfig .s circle{stroke:#fff;stroke-width:1}
+.jfig g.s.on:not(.mini) circle:not(.pt){stroke:var(--ink);stroke-width:2}
+.jfig .mini.on circle{r:5}
+.zg i,.jfig .zg circle{background:#7f95ab;fill:#7f95ab}
+.qin i,.jfig .qin circle{background:#b8805f;fill:#b8805f}
+.han i,.jfig .han circle{background:#7fa08a;fill:#7fa08a}
+.oth i,.jfig .oth circle{background:#9a8cab;fill:#9a8cab}
+.jcap{margin:8px 0 0;font-size:13px;min-height:2.6em}
+.jwrap{overflow-x:auto}
+.jt td span{font-size:12px;color:var(--mute)}
+.jt tr{cursor:pointer}
+.jt tr td:first-child{border-left:3px solid transparent}
+.jt tr.zg td:first-child{border-left-color:#7f95ab}.jt tr.qin td:first-child{border-left-color:#b8805f}
+.jt tr.han td:first-child{border-left-color:#7fa08a}.jt tr.oth td:first-child{border-left-color:#9a8cab}
+.jt tr.on td{background:light-dark(#f1ece2,#3a3f45)}
+.jt td:nth-child(2){white-space:nowrap}
+.jfig .zr{fill:none;stroke:var(--mute);stroke-width:.8;stroke-dasharray:3 3}
+.jfig .mini circle{stroke:none}
+.jz{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.jfig .s text.z{font-size:13px}
+.jfig .s.on circle:not(.pt){stroke:var(--ink);stroke-width:2}
+.jfig .ct{font-size:11px;fill:var(--mute)}
+.jfig .pv{font-size:22px;fill:light-dark(#cfc8bb,#4d545c);font-family:"Noto Serif SC",serif;letter-spacing:6px}
