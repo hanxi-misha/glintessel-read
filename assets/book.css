@@ -288,3 +288,9 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .mm li::before{content:"";position:absolute;left:-14px;top:13px;width:18px;border-top:1px solid var(--line)}
 .mm li ul{margin-top:2px}
 @media(max-width:700px){.mmb{grid-template-columns:minmax(0,1fr)}}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;line-height:1.6}
+.tbl th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+.tbl td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.tbl td:nth-child(-n+3){white-space:nowrap;color:var(--mute)}
+.tbl td:first-child{font-weight:600;color:var(--ink)}
+@media(max-width:700px){.tbl{font-size:12px}.tbl th,.tbl td{padding:6px 4px}}

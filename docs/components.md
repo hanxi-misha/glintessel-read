@@ -19,6 +19,7 @@
 | 规律列表 | `<div class="law"><div><span class="n">1</span><div><b>结论</b><p>说明</p></div></div></div>` |
 | 延伸阅读卡 | `.xr` > `.stage` + 正文（见第一章） |
 | 思维导图（我的梳理） | `<div class="mm"><p class="root">中心问题</p><div class="mmb"><div><b>分支</b><ul><li>…<ul><li>…</li></ul></li></ul></div></div></div>` |
+| 表格（时间线等） | `<table class="tbl"><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>` |
 | 我的问题 | `<div class="qs"><div><b>标题</b>问题</div></div>` |
 
 互动组件：`orbit`（行星轨道）、`voyage`（大航海航线图）、`duo-uk-fr`（1640—1730 英法对照轴）。
