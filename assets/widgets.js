@@ -162,16 +162,26 @@ WIDGETS.jianmap = function (el) {
    用法：<figure class="mapimg" data-widget="zoomimg"><a href="大图.jpg"><img src="小图.jpg"></a>…</figure> */
 WIDGETS.zoomimg = function (el) {
   const a = el.querySelector('a'); if (!a) return;
-  a.addEventListener('click', e => { e.preventDefault(); open(a.getAttribute('href'), el.querySelector('img').alt) });
-  function open(src, alt) {
+  a.addEventListener('click', e => { e.preventDefault(); open(a.getAttribute('href'), el.querySelector('img').alt, a.dataset.full) });
+  function open(src, alt, full) {
     const box = document.createElement('div'); box.className = 'zv'; box.tabIndex = -1;
     box.innerHTML = `<div class="zvbar"><button data-z="in" aria-label="放大">＋</button><button data-z="out" aria-label="缩小">－</button><button data-z="fit" aria-label="适应窗口">适应</button><button data-z="x" aria-label="关闭">关闭</button></div><p class="zvtip">滚轮或双指缩放 · 拖动查看 · 双击放大</p><img alt="">`;
     const img = box.querySelector('img'); img.alt = alt || ''; document.body.appendChild(box); document.body.style.overflow = 'hidden'; box.focus();
     let s = 1, x = 0, y = 0, fit = 1; const pts = new Map(); let last = null, pinch = null;
     const apply = () => { img.style.transform = `translate(${x}px,${y}px) scale(${s})` };
     function doFit() { const W = box.clientWidth, H = box.clientHeight; fit = Math.min(W / img.naturalWidth, H / img.naturalHeight); s = fit; x = (W - img.naturalWidth * s) / 2; y = (H - img.naturalHeight * s) / 2; apply() }
-    function zoom(f, cx, cy) { const ns = Math.min(Math.max(s * f, fit * .8), 4); x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; apply() }
-    img.onload = doFit; img.src = src;
+    function zoom(f, cx, cy) { const ns = Math.min(Math.max(s * f, fit * .8), 3); x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; apply() }
+    const tip = box.querySelector('.zvtip');
+    img.onload = () => {
+      img.onload = null; doFit();
+      if (!full) return;
+      tip.textContent = '正在加载高清图……';
+      const hi = new Image(); hi.onload = () => {
+        if (!box.isConnected) return; const k = img.naturalWidth / hi.naturalWidth;
+        img.src = full; s *= k; fit *= k; apply(); tip.textContent = '高清图已加载 · 滚轮或双指缩放 · 拖动查看';
+      }; hi.src = full;
+    };
+    img.src = src;
     box.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY) }, { passive: false });
     box.addEventListener('dblclick', e => { if (!e.target.closest('.zvbar')) zoom(2, e.clientX, e.clientY) });
     box.addEventListener('pointerdown', e => { if (e.target.closest('.zvbar')) return; box.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); last = [e.clientX, e.clientY]; if (pts.size == 2) { const [p, q] = [...pts.values()]; pinch = Math.hypot(p[0] - q[0], p[1] - q[1]) } });
