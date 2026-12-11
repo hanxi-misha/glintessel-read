@@ -72,11 +72,11 @@ svg=(f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="全国主要简牍出�
  f'<rect class="inset" x="{IX-4}" y="{IY-4}" width="{IW+8}" height="{128}" rx="4"/><path class="land" d="{"".join(ins)}"/><text class="il" x="{IX+IW/2}" y="{H-8}">南海诸岛</text>'
  + f'<rect class="zr" x="{P(R[0],R[3])[0]:.1f}" y="{P(R[0],R[3])[1]:.1f}" width="{P(R[1],R[2])[0]-P(R[0],R[3])[0]:.1f}" height="{P(R[1],R[2])[1]-P(R[0],R[3])[1]:.1f}"/>' + ''.join(mk)+'</svg>')
 era={'zg':'战国','qin':'秦','han':'汉','oth':'跨代 / 三国'}
-rows=''.join(f'<tr data-i="{i}" class="{t["e"]}"><td>{i}</td><td><b>{t["n"]}</b><br><span>{t["p"]}</span></td><td>{t["d"]}</td><td>{t["c"]}</td><td>{t["m"]}</td></tr>' for i,t in enumerate(S,1))
+rows=''.join(f'<tr data-i="{i}" class="{t["e"]}"><td>{i}</td><td><a class="jl" href="{t["u"]}" target="_blank" rel="noopener"><b>{t["n"]}</b> ↗</a><br><span>{t["p"]}</span><i>{t["s"]}</i></td><td>{t["d"]}</td><td>{t["c"]}</td><td>{t["m"]}</td></tr>' for i,t in enumerate(S,1))
 html=f'''<!-- 章节内容片段：由 /assets/book.js 载入。可用的样式见 /docs/components.md。 -->
 <div class="head"><h2>补充 · 全国简牍出土地图</h2><span>战国—三国</span></div>
  <p class="q">书里反复引用的睡虎地、里耶，以及其他重要简牍，都出土在哪里？什么时候挖出来的？记的是哪个年代的事？</p>
- <p style="margin:6px 0 0;font-size:13px;color:var(--mute)"><span class="tg sp">补充</span> 书外资料，据考古报道和常见资料整理。点地图上的编号或表格的行，两边会对应高亮。</p>
+ <p style="margin:6px 0 0;font-size:13px;color:var(--mute)"><span class="tg sp">补充</span> 书外资料，据考古报道和常见资料整理。点地图上的编号或表格的行，两边会对应高亮；点简牍名称会打开它的资料出处。</p>
  <div class="jmap" data-widget="jianmap">
   <div class="jleg"><span class="zg"><i></i>战国</span><span class="qin"><i></i>秦</span><span class="han"><i></i>汉</span><span class="oth"><i></i>跨代 / 三国</span></div>
   <div class="jfig">{svg}</div>

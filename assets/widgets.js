@@ -154,6 +154,6 @@ WIDGETS.jianmap = function (el) {
     if (scroll == 'map') el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   dots.forEach(d => { d.addEventListener('click', () => pick(d.dataset.i)); d.addEventListener('keydown', e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); pick(d.dataset.i) } }) });
-  rows.forEach(r => r.addEventListener('click', () => pick(r.dataset.i, 'map')));
+  rows.forEach(r => r.addEventListener('click', e => { if (!e.target.closest('a')) pick(r.dataset.i, 'map') }));
   el.addEventListener('click', e => { if (!e.target.closest('.s')) el.querySelectorAll('.jtip').forEach(t => t.remove()) });
 };
