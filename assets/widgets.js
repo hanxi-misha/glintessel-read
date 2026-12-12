@@ -198,3 +198,54 @@ WIDGETS.zoomimg = function (el) {
     box.querySelector('.zvbar').addEventListener('click', e => { const z = e.target.dataset.z, W = box.clientWidth / 2, H = box.clientHeight / 2; if (z == 'in') zoom(1.4, W, H); if (z == 'out') zoom(1 / 1.4, W, H); if (z == 'fit') doFit(); if (z == 'x') close() });
   }
 };
+
+/* ---------- scholar-map：欧洲学术版图。拖年份看各学术中心有谁，点中心看详情 ----------
+   数据：book.academies（中心）、book.routes（远征）、book.persons（camp / mv 决定某年在哪里）、/assets/europe-land.json（底图） */
+WIDGETS['scholar-map'] = function (el, book) {
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const A = book.academies || [], R = book.routes || [], P = book.persons || [];
+  let year = 1735, sel = 'paris', M = null, timer = null;
+  el.innerHTML = `<div class="sm-top"><button class="sm-play" aria-label="播放">▶</button><b class="sm-year"></b><input type="range" min="1600" max="1800" step="1" aria-label="年份"></div>
+    <div class="sm-map"></div><div class="sm-lg"><span><i class="on"></i>已成立，圆越大人越多</span><span><i class="off"></i>尚未成立</span><span><i class="rt"></i>远征路线</span></div><div class="sm-det"></div>`;
+  const slider = el.querySelector('input'), yb = el.querySelector('.sm-year'), mapEl = el.querySelector('.sm-map'), det = el.querySelector('.sm-det');
+  slider.value = year;
+  const where = (p, y) => { if (y < p.a || y > p.b) return null; if (p.mv) { let k = null; p.mv.forEach(m => { if (m[0] <= y) k = m[1] }); return k } return (p.camp || [])[0] };
+  const here = (k, y) => P.filter(p => where(p, y) == k);
+  const xy = (lon, lat) => [(lon - M.lon0) * M.k * M.s, (M.lat1 - lat) * M.s];
+  function draw() {
+    yb.textContent = year + ' 年';
+    if (!M) return;
+    const f = Math.min(2.4, Math.max(1, M.w / (mapEl.clientWidth || M.w) * .85)), fs = v => (v * f).toFixed(1);
+    const nodes = A.map(a => { const [x, y] = xy(a.lon, a.lat), open = !a.y || a.y <= year, n = open ? here(a.k, year).length : 0, r = (open ? 7 + Math.sqrt(n) * 6 : 6) * f, left = x > M.w * .8 || a.k == 'paris' || a.k == 'london';
+      return `<g class="sm-n ${open ? 'on' : 'off'} ${a.k == sel ? 'sel' : ''}" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.n)}"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}"/>${n ? `<text class="cnt" style="font-size:${fs(12)}px" x="${x.toFixed(0)}" y="${(y + 4 * f).toFixed(0)}">${n}</text>` : ''}<text class="lb" style="font-size:${fs(13)}px;stroke-width:${fs(3)}px" text-anchor="${left ? 'end' : 'start'}" x="${(left ? x - r - 5 * f : x + r + 5 * f).toFixed(0)}" y="${(y + 4 * f).toFixed(0)}">${esc(a.city)}</text></g>` }).join('');
+    const routes = R.filter(r => year >= r.a).map(r => { const fr = A.find(a => a.k == r.from), [x1, y1] = xy(fr.lon, fr.lat), [x2, y2] = xy(r.lon, r.lat);
+      const on = here(r.k, year).map(p => p.n).join('、');
+      return `<g class="sm-r ${year <= r.b ? 'live' : ''} ${r.k == sel ? 'sel' : ''}" data-k="${r.k}" tabindex="0" role="button" aria-label="${esc(r.n)}"><path class="hit" d="M${x1.toFixed(0)},${y1.toFixed(0)} Q${((x1 + x2) / 2 + (y2 - y1) * .15).toFixed(0)},${((y1 + y2) / 2 - (x2 - x1) * .15).toFixed(0)} ${x2.toFixed(0)},${y2.toFixed(0)}"/><path d="M${x1.toFixed(0)},${y1.toFixed(0)} Q${((x1 + x2) / 2 + (y2 - y1) * .15).toFixed(0)},${((y1 + y2) / 2 - (x2 - x1) * .15).toFixed(0)} ${x2.toFixed(0)},${y2.toFixed(0)}"/><circle cx="${x2.toFixed(0)}" cy="${y2.toFixed(0)}" r="${fs(4)}"/><text style="font-size:${fs(12)}px;stroke-width:${fs(3)}px" x="${(x2 + (x2 < 40 ? 6 : -6)).toFixed(0)}" y="${(y2 < 40 * f ? y2 + 18 * f : y2 - 9 * f).toFixed(0)}" text-anchor="${x2 < 40 ? 'start' : 'end'}">${esc(r.n)} ${r.a}${on ? ' · ' + esc(on) : ''}</text></g>` }).join('');
+    mapEl.innerHTML = `<svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="欧洲学术版图，${year} 年"><path class="land" d="${M.d}"/>${routes}${nodes}</svg>`;
+    const rt = R.find(x => x.k == sel);
+    if (rt) { const ppl = P.filter(p => (p.mv || []).some(m => m[1] == rt.k));
+      det.innerHTML = `<h4>${esc(rt.n)}<small>${rt.a}—${rt.b}</small></h4><p>${esc(rt.note)}</p><h5>队里的书中人物</h5><div class="sm-ps">${ppl.map(p => `<button class="sm-p" data-n="${esc(p.n)}">${esc(p.n)}<small>${p.a}—${p.b}</small></button>`).join('') || '<span class="none">暂无</span>'}</div><div class="sm-card"></div>`; return }
+    const a = A.find(x => x.k == sel), now = here(sel, year), ever = P.filter(p => (p.camp || []).includes(sel) || (p.mv || []).some(m => m[1] == sel)).filter(p => !now.includes(p)).sort((x, y) => x.a - y.a);
+    const chip = p => `<button class="sm-p" data-n="${esc(p.n)}">${esc(p.n)}<small>${p.a}—${p.b}</small></button>`;
+    det.innerHTML = `<h4>${esc(a.n)}<small>${esc(a.city)}${a.y ? ' · ' + a.y + ' 年成立' : ''}</small></h4><p>${esc(a.note)}</p>
+      <h5>${year} 年在这里的人</h5><div class="sm-ps">${now.length ? now.map(chip).join('') : '<span class="none">这一年没有书中人物在这里</span>'}</div>
+      ${ever.length ? `<h5>其他时候在这里</h5><div class="sm-ps">${ever.map(chip).join('')}</div>` : ''}<div class="sm-card"></div>`;
+  }
+  function showCard(n) {
+    const p = P.find(x => x.n == n), c = det.querySelector('.sm-card'); if (!p) return;
+    c.innerHTML = `<b>${esc(p.n)}</b> <span class="tag">${esc(p.t)}</span><ul>${p.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.e && p.e.length ? `<p class="sm-ev">${p.e.map(e => `${e[0]} ${esc(e[1])}`).join(' · ')}</p>` : ''}`;
+  }
+  mapEl.addEventListener('click', e => { const g = e.target.closest('.sm-n,.sm-r'); if (g) { sel = g.dataset.k; draw() } });
+  mapEl.addEventListener('keydown', e => { const g = e.target.closest('.sm-n,.sm-r'); if (g && (e.key == 'Enter' || e.key == ' ')) { e.preventDefault(); sel = g.dataset.k; draw() } });
+  det.addEventListener('click', e => { const b = e.target.closest('.sm-p'); if (b) showCard(b.dataset.n) });
+  slider.addEventListener('input', () => { year = +slider.value; draw() });
+  const play = el.querySelector('.sm-play');
+  play.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; play.textContent = '▶'; return }
+    if (year >= 1800) year = 1600;
+    play.textContent = '❚❚';
+    timer = setInterval(() => { year += 2; if (year >= 1800) { year = 1800; clearInterval(timer); timer = null; play.textContent = '▶' } slider.value = year; draw() }, 120);
+  });
+  draw();
+  fetch('/assets/europe-land.json').then(r => r.json()).then(m => { M = m; draw() }).catch(() => { mapEl.textContent = '地图没有载入，请刷新重试。' });
+};

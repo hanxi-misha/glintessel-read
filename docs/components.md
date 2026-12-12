@@ -31,3 +31,10 @@
 `book.json` 的 `persons` 数组，每人一条：`{n 名字, a 生年, b 卒年, ch [出现的章节 id…，第一个决定分组], t 一句定位, role 时间线上的短标签, camp [阵营键…], d [贡献…], e [[年份, 事件]…], rel 关系}`。
 `camps` 是阵营键到显示名的对照（london、paris、basel、berlin、petersburg、sweden、italy、china、other）。
 `chapters` 里 `type: "persons"` 的标签（导读）会生成一页，可切换「按时间」（时间轴，`timeline` 里设 from/to/ticks/selected/intro）和「按人物」（可搜索的卡片）。每次复述后只改 `persons`，两种看法同时更新。旧链接 `#people` 会自动跳到这一页。
+
+### 欧洲学术版图（`scholar-map`）
+「人物与时间」页的第三个视图（book.json 有 `academies` 时出现），也可单独用 `<div data-widget="scholar-map"></div>`。
+- `academies`：`{k, n, city, lon, lat, y, note}`，`k` 和人物的 `camp` 对应；`y` 是成立年，之前画成虚线空心圆。
+- `routes`：`{k, n, from, lon, lat, a, b, note}`，远征路线；人物 `mv` 里写这个 `k` 就算在远征队里。
+- 人物某年在哪里：有 `mv`（`[[年份, 地点k], …]`）取不晚于该年的最后一条，否则取 `camp` 第一个；只算在世的人。
+- 底图 `assets/europe-land.json` 由 `node tools/europe_land.mjs <node_modules>` 生成（需 world-atlas、d3-geo、topojson-client）。

@@ -76,8 +76,9 @@
     let view = 'time', sel = TL.selected;
     s.innerHTML = `<div class="head"><h2>导读 · 人物与时间</h2><span>${P.length} 人 · 随阅读进度增加</span></div>
      <p class="q">${esc(TL.intro)}</p>
-     <div class="seg" role="tablist" aria-label="切换看法"><button data-v="time" aria-selected="true">按时间</button><button data-v="list" aria-selected="false">按人物</button></div>
+     <div class="seg" role="tablist" aria-label="切换看法"><button data-v="time" aria-selected="true">按时间</button><button data-v="list" aria-selected="false">按人物</button>${book.academies ? '<button data-v="map" aria-selected="false">学术版图</button>' : ''}</div>
      <div class="v-time"><div class="lg"></div><div class="tlw"><div class="tlrows"></div><div class="ax"></div></div><div class="det"></div></div>
+     <div class="v-map" hidden></div>
      <div class="v-list" hidden><div class="pp-tools"><input type="search" placeholder="搜人名或关键词，比如：欧拉、微积分、彼得堡" aria-label="搜索人物"><span class="pp-n"></span></div><div class="pp-body"></div></div>`;
     s.querySelector('.lg').innerHTML = chs.map(c => `<span><i style="background:${c.color}"></i>${esc(c.no)} · ${esc(c.name)}</span>`).join('') + '<span><i style="background:color-mix(in srgb,#c4a46a 25%,transparent)"></i>本章所写年代</span><span>圆点：关键事件，点一行看详情</span>';
     s.querySelector('.ax').innerHTML = TL.ticks.map(y => `<span style="left:${pc(y)}">${y}</span>`).join('');
@@ -98,8 +99,9 @@
     s.querySelector('.seg').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; view = b.dataset.v;
       s.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x == b));
-      s.querySelector('.v-time').hidden = view != 'time'; s.querySelector('.v-list').hidden = view != 'list';
+      s.querySelector('.v-time').hidden = view != 'time'; s.querySelector('.v-list').hidden = view != 'list'; s.querySelector('.v-map').hidden = view != 'map';
       if (view == 'list') drawList();
+      if (view == 'map' && !s.querySelector('.v-map').firstChild && window.WIDGETS && WIDGETS['scholar-map']) WIDGETS['scholar-map'](s.querySelector('.v-map'), book);
     });
     q.addEventListener('input', drawList);
     drawTime();

@@ -362,3 +362,41 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .det .pp{border:0;padding:0;background:none}
 .v-time .det{display:block}
 .v-time .det .pp{max-width:44em}
+/* 欧洲学术版图（scholar-map） */
+.sm-top{display:flex;align-items:center;gap:12px;margin-top:16px}
+.sm-play{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
+.sm-year{flex:none;font-family:"Noto Serif SC",serif;font-size:20px;min-width:4.2em}
+.sm-top input{flex:1;accent-color:var(--gold)}
+.sm-map{margin-top:10px;border-radius:12px;overflow:hidden;background:light-dark(#dfe7ea,#1d2a33);border:1px solid var(--line)}
+.sm-map svg{display:block;width:100%;height:auto}
+.sm-map .land{fill:light-dark(#efe9dd,#3a3f45);stroke:light-dark(#d4ccbd,#555c64);stroke-width:.6}
+.sm-n{cursor:pointer;outline:none}
+.sm-n circle{stroke:#fff;stroke-width:1.5}
+.sm-n.on circle{fill:#9c7b4a;fill-opacity:.85}
+.sm-n.off circle{fill:none;stroke:var(--mute);stroke-dasharray:3 3}
+.sm-n.sel circle{stroke:var(--ink);stroke-width:2.5}
+.sm-n .cnt{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+.sm-n .lb{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:light-dark(#efe9dd,#3a3f45);stroke-width:3px}
+.sm-n.off .lb{fill:var(--mute)}
+.sm-r path{fill:none;stroke:#8fa38a;stroke-width:2;stroke-dasharray:6 5}
+.sm-r{cursor:pointer;outline:none}
+.sm-r path.hit{stroke:transparent;stroke-width:16;stroke-dasharray:none}
+.sm-r circle{fill:#8fa38a}
+.sm-r.sel path:not(.hit){stroke:#5f7a59}
+.sm-r.live path{stroke-width:3}
+.sm-r text{font-size:12px;fill:light-dark(#4f6b49,#b9cdb4);paint-order:stroke;stroke:light-dark(#efe9dd,#3a3f45);stroke-width:3px}
+.sm-lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute);margin-top:8px}
+.sm-lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sm-lg i.on{background:#9c7b4a}.sm-lg i.off{border:1px dashed var(--mute)}.sm-lg i.rt{width:16px;height:0;border-radius:0;border-top:2px dashed #8fa38a;vertical-align:3px}
+.sm-det{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sm-det h4{font-family:"Noto Serif SC",serif;font-size:17px;margin:0}
+.sm-det h4 small{display:block;font-family:inherit;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.sm-det p{font-size:13px;margin:8px 0 0}
+.sm-det h5{font-size:12px;color:var(--mute);font-weight:500;margin:14px 0 6px}
+.sm-ps{display:flex;flex-wrap:wrap;gap:6px}
+.sm-p{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--blank);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.sm-p small{margin-left:6px;font-size:11px;color:var(--mute)}
+.sm-ps .none{font-size:13px;color:var(--mute)}
+.sm-card:not(:empty){margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.sm-card ul{margin:6px 0 0;padding-left:1.1em}
+.sm-card .sm-ev{color:var(--mute);font-size:12px}
