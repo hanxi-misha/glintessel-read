@@ -19,6 +19,7 @@
 | 规律列表 | `<div class="law"><div><span class="n">1</span><div><b>结论</b><p>说明</p></div></div></div>` |
 | 延伸阅读卡 | `.xr` > `.stage` + 正文（见第一章） |
 | 思维导图（我的梳理） | `<div class="mm"><p class="root">中心问题</p><div class="mmb"><div><b>分支</b><ul><li>…<ul><li>…</li></ul></li></ul></div></div></div>` |
+| 导图上方的源头链 | `<div class="mmchain"><div><b>标签</b><span>内容</span></div><i>→</i>…</div>`，手机上自动竖排 |
 | 表格（时间线等） | `<table class="tbl"><thead><tr><th>…</th></tr></thead><tbody><tr><td>…</td></tr></tbody></table>` |
 | 简牍出土地图 | `<div class="jmap" data-widget="jianmap">` 内含 `.jleg` 图例、`.jfig` 里的 SVG（`g.s[data-i]` 为点）、`.jcap`；配合 `table.tbl.jt` 的 `tr[data-i]`。由 `python3 tools/jianmap.py` 生成 books/qin-mi/jian.html（数据在 tools/jianmap-sites.json） |
 | 可放大的图片 | `<figure class="mapimg" data-widget="zoomimg"><a href="大图.jpg"><img src="小图.jpg" alt="…"></a><figcaption>出处</figcaption></figure>`，点开为页面内看图器（滚轮/双指缩放、拖动、Esc 关闭） |

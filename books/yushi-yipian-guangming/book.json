@@ -56,7 +56,8 @@
    "no": "第三章",
    "name": "革命",
    "plan": "第三章",
-   "color": "#8fa38a"
+   "color": "#8fa38a",
+   "file": "ch3.html"
   },
   {
    "id": "ch4",

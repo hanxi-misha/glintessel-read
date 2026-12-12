@@ -345,3 +345,9 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .zvbar{position:absolute;z-index:2;top:12px;right:12px;display:flex;gap:6px}
 .zvbar button{font:inherit;font-size:14px;min-width:40px;height:36px;padding:0 10px;border:0;border-radius:8px;background:rgba(255,255,255,.9);color:#333;cursor:pointer}
 .zvtip{position:absolute;z-index:2;left:12px;bottom:10px;margin:0;font-size:12px;color:rgba(255,255,255,.7)}
+/* 思维导图上方的源头链 */
+.mmchain{display:flex;align-items:stretch;gap:8px;margin-top:14px}
+.mmchain>div{flex:1;background:var(--blank);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6}
+.mmchain b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.mmchain i{align-self:center;font-style:normal;color:var(--gold)}
+@media(max-width:700px){.mmchain{flex-direction:column}.mmchain i{transform:rotate(90deg)}}
