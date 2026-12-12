@@ -27,5 +27,7 @@
 
 互动组件：`orbit`（行星轨道）、`voyage`（大航海航线图）、`duo-uk-fr`（1640—1730 英法对照轴）。
 
-## 人物索引
-`book.json` 的 `people` 数组：`{n 名字, y 生卒, ch 章节 id, t 一句定位, d [贡献…], r 关系}`。每读完一章，把新出场的人物补进去；`chapters` 里 `type: "people"` 的标签会自动生成可搜索的人物页。
+## 人物与时间（人物数据只有一份）
+`book.json` 的 `persons` 数组，每人一条：`{n 名字, a 生年, b 卒年, ch [出现的章节 id…，第一个决定分组], t 一句定位, role 时间线上的短标签, camp [阵营键…], d [贡献…], e [[年份, 事件]…], rel 关系}`。
+`camps` 是阵营键到显示名的对照（london、paris、basel、berlin、petersburg、sweden、italy、china、other）。
+`chapters` 里 `type: "persons"` 的标签（导读）会生成一页，可切换「按时间」（时间轴，`timeline` 里设 from/to/ticks/selected/intro）和「按人物」（可搜索的卡片）。每次复述后只改 `persons`，两种看法同时更新。旧链接 `#people` 会自动跳到这一页。

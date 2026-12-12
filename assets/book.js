@@ -60,43 +60,49 @@
      <p class="src" style="margin-top:10px">${esc(P.note || '')} 点有笔记的章节色块，可以跳到对应章节。</p>`;
   }
 
-  /* ---------- 科学家时间线 ---------- */
-  function renderTimeline(s) {
-    const TL = book.timeline, chs = book.chapters.filter(c => c.years && c.file);
+  /* ---------- 人物与时间：一份 persons 数据，两种看法（按时间 / 按人物） ---------- */
+  function renderPersons(s) {
+    const TL = book.timeline, P = book.persons || [], CA = book.camps || {};
+    const chs = book.chapters.filter(c => c.file && P.some(p => p.ch[0] == c.id));
+    const col = {}; book.chapters.forEach(c => col[c.id] = c.color);
     const Y0 = TL.from, Y1 = TL.to, pc = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2) + '%', spanW = (a, b) => `left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})`;
-    let sel = TL.selected;
-    s.innerHTML = `<div class="head"><h2>导读 · 科学家时间线</h2><span>按真实年份排列，随阅读进度增加</span></div>
-     <p class="q">${esc(TL.intro)}</p><div class="lg"></div>
-     <div class="tlw"><div class="tlrows"></div><div class="ax"></div><div class="det"></div></div>`;
+    const yr = p => p.a ? `${p.a}—${p.b}` : '';
+    const camps = p => (p.camp || []).filter(k => k != 'other').map(k => `<span class="camp">${esc(CA[k] || k)}</span>`).join('');
+    const card = p => `<article class="pp" id="pp-${esc(p.n)}"><div class="pp-h"><h4>${esc(p.n)}</h4><span class="tag">${esc(p.t)}</span></div>
+      <span class="yr">${yr(p)}${p.ch.length > 1 ? ' · 出现在' + p.ch.map(id => esc(book.chapters.find(c => c.id == id).no)).join('、') : ''}</span>${camps(p) ? `<div class="camps">${camps(p)}</div>` : ''}
+      <ul>${p.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${p.e && p.e.length ? `<div class="rows pp-e">${p.e.map(e => `<div><b>${e[0]}</b><p>${esc(e[1])}</p></div>`).join('')}</div>` : ''}
+      ${p.rel ? `<p class="pp-r"><em>关系：</em>${esc(p.rel)}</p>` : ''}</article>`;
+    let view = 'time', sel = TL.selected;
+    s.innerHTML = `<div class="head"><h2>导读 · 人物与时间</h2><span>${P.length} 人 · 随阅读进度增加</span></div>
+     <p class="q">${esc(TL.intro)}</p>
+     <div class="seg" role="tablist" aria-label="切换看法"><button data-v="time" aria-selected="true">按时间</button><button data-v="list" aria-selected="false">按人物</button></div>
+     <div class="v-time"><div class="lg"></div><div class="tlw"><div class="tlrows"></div><div class="ax"></div></div><div class="det"></div></div>
+     <div class="v-list" hidden><div class="pp-tools"><input type="search" placeholder="搜人名或关键词，比如：欧拉、微积分、彼得堡" aria-label="搜索人物"><span class="pp-n"></span></div><div class="pp-body"></div></div>`;
     s.querySelector('.lg').innerHTML = chs.map(c => `<span><i style="background:${c.color}"></i>${esc(c.no)} · ${esc(c.name)}</span>`).join('') + '<span><i style="background:color-mix(in srgb,#c4a46a 25%,transparent)"></i>本章所写年代</span><span>圆点：关键事件，点一行看详情</span>';
     s.querySelector('.ax').innerHTML = TL.ticks.map(y => `<span style="left:${pc(y)}">${y}</span>`).join('');
-    const draw = () => {
-      s.querySelector('.tlrows').innerHTML = chs.map(c => `<div class="grp">${esc(c.no)} · ${esc(c.name)}（${c.years[0]}—${c.years[1]}）</div>` + TL.people.filter(p => p.ch == c.id).map(p => `<button class="pr" data-n="${esc(p.n)}" aria-pressed="${p.n == sel}"><span class="nm">${esc(p.n)}<small>${p.a}—${p.b}</small></span><span class="tr"><span class="zone" style="${spanW(...c.years)}"></span><span class="br" style="${spanW(p.a, p.b)};background:${c.color}"></span>${p.e.map(e => `<span class="ev" style="left:${pc(e[0])};border-color:${c.color}" title="${e[0]} ${esc(e[1])}"></span>`).join('')}</span></button>`).join('')).join('');
-      const p = TL.people.find(x => x.n == sel) || TL.people[0];
-      s.querySelector('.det').innerHTML = `<div><h4>${esc(p.n)}</h4><span class="yr">${p.a}—${p.b} · ${esc(p.r)}</span></div><div class="rows">${p.e.map(e => `<div><b>${e[0]}</b><p>${esc(e[1])}</p></div>`).join('')}</div>`;
+    const drawTime = () => {
+      s.querySelector('.tlrows').innerHTML = chs.map(c => `<div class="grp">${esc(c.no)} · ${esc(c.name)}${c.years ? `（${c.years[0]}—${c.years[1]}）` : ''}</div>` + P.filter(p => p.ch[0] == c.id && p.a).sort((x, y) => x.a - y.a).map(p => `<button class="pr" data-n="${esc(p.n)}" aria-pressed="${p.n == sel}"><span class="nm">${esc(p.n)}<small>${yr(p)}</small></span><span class="tr">${c.years ? `<span class="zone" style="${spanW(...c.years)}"></span>` : ''}<span class="br" style="${spanW(p.a, p.b)};background:${c.color}"></span>${(p.e || []).map(e => `<span class="ev" style="left:${pc(e[0])};border-color:${c.color}" title="${e[0]} ${esc(e[1])}"></span>`).join('')}</span></button>`).join('')).join('');
+      const p = P.find(x => x.n == sel) || P[0];
+      s.querySelector('.det').innerHTML = card(p);
     };
-    s.querySelector('.tlrows').addEventListener('click', e => { const b = e.target.closest('.pr'); if (b) { sel = b.dataset.n; draw() } });
-    draw();
-  }
-
-  /* ---------- 人物索引 ---------- */
-  function renderPeople(s) {
-    const ppl = book.people || [], chs = book.chapters.filter(c => c.file);
-    s.innerHTML = `<div class="head"><h2>人物索引</h2><span>${ppl.length} 人 · 按章节排列，随阅读增加</span></div>
-     <p class="q">忘了某个人做过什么，就到这里搜。每张卡片：一句定位、主要贡献、和谁有关。</p>
-     <div class="pp-tools"><input type="search" id="pp-q" placeholder="搜人名或关键词，比如：笛卡儿、微积分、望远镜" aria-label="搜索人物"><span class="pp-n"></span></div>
-     <div class="pp-body"></div>`;
-    const body = s.querySelector('.pp-body'), q = s.querySelector('#pp-q'), cnt = s.querySelector('.pp-n');
-    const card = p => `<article class="pp"><div class="pp-h"><h4>${esc(p.n)}</h4><span class="tag">${esc(p.t)}</span></div><span class="yr">${esc(p.y)}</span><ul>${p.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.r ? `<p class="pp-r"><em>关系：</em>${esc(p.r)}</p>` : ''}</article>`;
-    const draw = () => {
+    const q = s.querySelector('.v-list input'), cnt = s.querySelector('.pp-n'), body = s.querySelector('.pp-body');
+    const drawList = () => {
       const k = q.value.trim().toLowerCase();
-      const hit = p => !k || [p.n, p.t, p.y, p.r, ...p.d].join(' ').toLowerCase().includes(k);
+      const hit = p => !k || [p.n, p.t, p.rel, yr(p), ...p.d, ...(p.e || []).map(e => e[1]), ...(p.camp || []).map(c => CA[c] || '')].join(' ').toLowerCase().includes(k);
       let n = 0;
-      body.innerHTML = chs.map(c => { const list = ppl.filter(p => p.ch == c.id && hit(p)); n += list.length; return list.length ? `<h3 class="sub">${esc(c.no)} · ${esc(c.name)}</h3><div class="pp-grid">${list.map(card).join('')}</div>` : '' }).join('') || '<p class="src" style="margin-top:20px">没有找到，换个关键词试试。</p>';
+      body.innerHTML = chs.map(c => { const list = P.filter(p => p.ch[0] == c.id && hit(p)); n += list.length; return list.length ? `<h3 class="sub">${esc(c.no)} · ${esc(c.name)}</h3><div class="pp-grid">${list.map(card).join('')}</div>` : '' }).join('') || '<p class="src" style="margin-top:20px">没有找到，换个关键词试试。</p>';
       cnt.textContent = k ? `找到 ${n} 人` : '';
     };
-    q.addEventListener('input', draw);
-    draw();
+    s.querySelector('.tlrows').addEventListener('click', e => { const b = e.target.closest('.pr'); if (b) { sel = b.dataset.n; drawTime(); s.querySelector('.det').scrollIntoView({ behavior: 'smooth', block: 'nearest' }) } });
+    s.querySelector('.seg').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; view = b.dataset.v;
+      s.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x == b));
+      s.querySelector('.v-time').hidden = view != 'time'; s.querySelector('.v-list').hidden = view != 'list';
+      if (view == 'list') drawList();
+    });
+    q.addEventListener('input', drawList);
+    drawTime();
   }
 
   /* ---------- 章节片段 ---------- */
@@ -113,11 +119,12 @@
   async function ensure(id) {
     if (loaded[id]) return; loaded[id] = true;
     const c = book.chapters.find(x => x.id == id), s = sections[id];
-    if (c.type == 'plan') renderPlan(s); else if (c.type == 'timeline') renderTimeline(s); else if (c.type == 'people') renderPeople(s); else await renderChapter(c, s);
+    if (c.type == 'plan') renderPlan(s); else if (c.type == 'persons') renderPersons(s); else await renderChapter(c, s);
   }
   const tabs = root.querySelector('.tabs');
   const storeKey = 'read:' + book.slug + ':tab';
   async function show(id) {
+    if (id == 'people' && sections.tl) id = 'tl';
     if (!sections[id]) id = book.chapters.find(ready).id;
     await ensure(id);
     for (const k in sections) sections[k].hidden = k != id;
