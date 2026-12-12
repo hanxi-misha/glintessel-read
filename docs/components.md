@@ -38,3 +38,9 @@
 - `routes`：`{k, n, from, lon, lat, a, b, note}`，远征路线；人物 `mv` 里写这个 `k` 就算在远征队里。
 - 人物某年在哪里：有 `mv`（`[[年份, 地点k], …]`）取不晚于该年的最后一条，否则取 `camp` 第一个；只算在世的人。
 - 底图 `assets/europe-land.json` 由 `node tools/europe_land.mjs <node_modules>` 生成（需 world-atlas、d3-geo、topojson-client）。
+
+### 知识树（`knowtree`，章节 `type:"tree"`）
+book.json 里的 `tree`：`lanes` 是分列（领域），`nodes` 每条 `{id, n, y, yl, lane, who, ch, src, d, from, todo}`。
+- `n` 尽量 ≤5 个字（手机上一格很窄），完整说法写进 `d`；`yl` 是显示的年份文字，`y` 只用来排序。
+- `from` 填它建立在哪些理论之上（id），画成连线；`src:"sp"` 标「补充」，否则标「书中」；`todo:true` 画成虚线框，表示书中提到、还没读到。
+- 新读到的理论直接往 `nodes` 里加，行会自动重排。

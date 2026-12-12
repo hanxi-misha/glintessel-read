@@ -117,11 +117,18 @@
     });
   }
 
+  /* ---------- 知识树 ---------- */
+  function renderTree(s) {
+    const T = book.tree || { nodes: [] };
+    s.innerHTML = `<div class="head"><h2>导读 · 知识树</h2><span>${T.nodes.length} 个理论 · 随阅读进度增加</span></div><p class="q">${esc(T.intro || '')}</p><div class="ktw"></div>`;
+    if (window.WIDGETS && WIDGETS.knowtree) WIDGETS.knowtree(s.querySelector('.ktw'), book);
+  }
+
   const loaded = {};
   async function ensure(id) {
     if (loaded[id]) return; loaded[id] = true;
     const c = book.chapters.find(x => x.id == id), s = sections[id];
-    if (c.type == 'plan') renderPlan(s); else if (c.type == 'persons') renderPersons(s); else await renderChapter(c, s);
+    if (c.type == 'plan') renderPlan(s); else if (c.type == 'persons') renderPersons(s); else if (c.type == 'tree') renderTree(s); else await renderChapter(c, s);
   }
   const tabs = root.querySelector('.tabs');
   const storeKey = 'read:' + book.slug + ':tab';

@@ -400,3 +400,26 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .sm-card:not(:empty){margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
 .sm-card ul{margin:6px 0 0;padding-left:1.1em}
 .sm-card .sm-ev{color:var(--mute);font-size:12px}
+/* 知识树（knowtree） */
+.kt-lanes{display:flex;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin-top:14px;border-bottom:1px solid var(--line)}
+.kt-lanes b{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.05em}
+.kt{position:relative;margin-top:6px}
+.kt-e{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kt-e path{fill:none;stroke:var(--line);stroke-width:1.3}
+.kt-e path.on{stroke:#9c7b4a;stroke-width:2}
+.kt-e path.todo{stroke-dasharray:4 4}
+.kt-n{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:4px 6px;font:inherit;text-align:center;line-height:1.25;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;transition:opacity .2s,border-color .2s}
+.kt-n b{font-size:13px;font-weight:600}
+.kt-n small{font-size:11px;color:var(--mute);white-space:nowrap}
+.kt-n.todo{border-style:dashed;background:transparent}
+.kt-n.dim{border-color:color-mix(in srgb,var(--line) 60%,transparent)}
+.kt-n.dim b,.kt-n.dim small{opacity:.4}
+.kt-n.sel{border-color:#9c7b4a;box-shadow:0 0 0 2px color-mix(in srgb,#9c7b4a 30%,transparent)}
+.kt-y{position:absolute;left:0;width:30px;font-style:normal;font-size:10px;color:var(--mute);text-align:right}
+.kt-det{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kt-det h4{font-family:"Noto Serif SC",serif;font-size:17px;margin:0}
+.kt-det h4 small{display:block;font-family:inherit;font-size:12px;font-weight:400;color:var(--mute);margin-top:3px}
+.kt-det p{font-size:13px;margin:8px 0 0}
+.kt-det h5{font-size:12px;color:var(--mute);font-weight:500;margin:12px 0 6px}
+@media (max-width:520px){.kt-n b{font-size:12px}.kt-n small{font-size:10px;letter-spacing:-.02em}.kt-n{padding:3px 4px;border-radius:8px}}

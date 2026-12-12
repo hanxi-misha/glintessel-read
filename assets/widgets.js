@@ -249,3 +249,50 @@ WIDGETS['scholar-map'] = function (el, book) {
   draw();
   fetch('/assets/europe-land.json').then(r => r.json()).then(m => { M = m; draw() }).catch(() => { mapEl.textContent = '地图没有载入，请刷新重试。' });
 };
+
+/* ---------- knowtree：知识树。按领域分列、按时间从上往下，连线表示「建立在谁的基础上」 ----------
+   数据：book.tree = {intro, lanes:[{k,n}], nodes:[{id,n,y,yl,lane,who,ch,src,d,from:[id],todo}], note} */
+WIDGETS.knowtree = function (el, book) {
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const T = book.tree, L = T.lanes, N = T.nodes.slice().sort((a, b) => a.y - b.y), byId = {};
+  N.forEach(n => byId[n.id] = n);
+  const kids = {}; N.forEach(n => n.from.forEach(f => (kids[f] = kids[f] || []).push(n.id)));
+  // 排行：同一行的年份相差不超过 5 年、领域不重复；子节点一定在所有父节点下面
+  let row = -1, rowY = -1e9, used = new Set();
+  N.forEach(n => {
+    const minR = Math.max(-1, ...n.from.map(f => byId[f].r)) + 1;
+    if (row < minR || n.y - rowY > 5 || used.has(n.lane)) { row = Math.max(row + 1, minR); rowY = n.y; used = new Set() }
+    n.r = row; used.add(n.lane);
+  });
+  const rows = row + 1, chName = id => (book.chapters.find(c => c.id == id) || {}).no || '';
+  el.innerHTML = `<div class="kt-lanes">${L.map(l => `<b>${esc(l.n)}</b>`).join('')}</div><div class="kt"><svg class="kt-e" aria-hidden="true"></svg>${N.map(n => `<button class="kt-n ${n.todo ? 'todo' : ''}" data-id="${n.id}"><b>${esc(n.n)}</b><small>${esc(n.yl)}</small></button>`).join('')}${Array.from({ length: rows }, (_, i) => { const y = N.find(n => n.r == i).y; return `<i class="kt-y" style="--r:${i}">${y < 1000 ? '古代' : y >= 1790 ? '' : y}</i>` }).join('')}</div><div class="kt-det"></div><p class="src">${esc(T.note || '')}</p>`;
+  const box = el.querySelector('.kt'), svg = el.querySelector('.kt-e'), det = el.querySelector('.kt-det');
+  let sel = 'princ', RH = 72, G = 34;
+  const lineage = id => { const up = new Set([id]), dn = new Set([id]);
+    const u = i => byId[i].from.forEach(f => { if (!up.has(f)) { up.add(f); u(f) } }), d = i => (kids[i] || []).forEach(k => { if (!dn.has(k)) { dn.add(k); d(k) } });
+    u(id); d(id); return { up, dn } };
+  function layout() {
+    const W = box.clientWidth, lw = (W - G) / L.length; RH = W < 520 ? 66 : 72;
+    box.style.height = rows * RH + 'px';
+    el.querySelector('.kt-lanes').style.paddingLeft = G + 'px';
+    const pos = {};
+    N.forEach(n => { const li = L.findIndex(l => l.k == n.lane), x = G + li * lw + 3, y = n.r * RH + 6, w = lw - 6, h = RH - 16;
+      pos[n.id] = { x, y, w, h }; const b = box.querySelector(`[data-id="${n.id}"]`); Object.assign(b.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }) });
+    box.querySelectorAll('.kt-y').forEach(e => e.style.top = (+e.style.getPropertyValue('--r') * RH + RH / 2 - 14) + 'px');
+    svg.setAttribute('viewBox', `0 0 ${W} ${rows * RH}`);
+    const { up, dn } = lineage(sel);
+    svg.innerHTML = N.flatMap(n => n.from.map(f => { const a = pos[f], b = pos[n.id], x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y, m = (y1 + y2) / 2;
+      const on = (up.has(f) && up.has(n.id)) || (dn.has(f) && dn.has(n.id));
+      return `<path class="${on ? 'on' : ''} ${n.todo ? 'todo' : ''}" d="M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}"/>` })).join('');
+    box.querySelectorAll('.kt-n').forEach(b => { const id = b.dataset.id; b.classList.toggle('sel', id == sel); b.classList.toggle('dim', !up.has(id) && !dn.has(id)) });
+  }
+  function detail() {
+    const n = byId[sel], chip = id => `<button class="sm-p" data-id="${id}">${esc(byId[id].n)}</button>`, k = kids[sel] || [];
+    det.innerHTML = `<h4>${esc(n.n)}<span class="tg ${n.src == 'sp' ? 'sp' : 'bk'}">${n.src == 'sp' ? '补充' : '书中'}</span><small>${esc(n.yl)} · ${esc(n.who)} · ${esc(chName(n.ch))}</small></h4><p>${esc(n.d)}</p>
+      ${n.from.length ? `<h5>建立在</h5><div class="sm-ps">${n.from.map(chip).join('')}</div>` : ''}${k.length ? `<h5>引出了</h5><div class="sm-ps">${k.map(chip).join('')}</div>` : ''}`;
+  }
+  function pick(id) { sel = id; layout(); detail() }
+  el.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) { pick(b.dataset.id); if (b.closest('.kt-det')) box.querySelector(`[data-id="${sel}"]`).scrollIntoView({ block: 'center', behavior: 'smooth' }) } });
+  new ResizeObserver(layout).observe(box);
+  pick(sel);
+};
