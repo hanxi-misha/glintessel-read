@@ -265,7 +265,7 @@ WIDGETS.knowtree = function (el, book) {
     n.r = row; used.add(n.lane);
   });
   const rows = row + 1, chName = id => (book.chapters.find(c => c.id == id) || {}).no || '';
-  const DEF = { ast: '#6f8aa3', phy: '#b08d57', math: '#7f9a78', opt: '#b47c70' }, LC = {};
+  const DEF = { ast: '#6f8aa3', phy: '#b08d57', math: '#7f9a78', opt: '#b47c70', bio: '#9583ad' }, LC = {};
   L.forEach((l, i) => LC[l.k] = l.c || DEF[l.k] || ['#6f8aa3', '#b08d57', '#7f9a78', '#b47c70'][i % 4]);
   el.innerHTML = `<p class="kt-help">线的颜色＝影响来自哪个领域，箭头指向被影响的理论。点一个理论，它的来龙去脉会亮起来，下方列出完整路径。</p><div class="kt-lanes">${L.map(l => `<b style="color:${LC[l.k]}">${esc(l.n)}</b>`).join('')}</div><div class="kt"><svg class="kt-e" aria-hidden="true"></svg>${N.map(n => `<button class="kt-n ${n.todo ? 'todo' : ''}" data-id="${n.id}"><b>${esc(n.n)}</b><small>${esc(n.yl)}</small></button>`).join('')}${Array.from({ length: rows }, (_, i) => { const y = N.find(n => n.r == i).y; return `<i class="kt-y" style="--r:${i}">${y < 1000 ? '古代' : y >= 1790 ? '' : y}</i>` }).join('')}</div><div class="kt-det"></div><p class="src">${esc(T.note || '')}</p>`;
   const box = el.querySelector('.kt'), svg = el.querySelector('.kt-e'), det = el.querySelector('.kt-det');
