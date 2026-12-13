@@ -423,3 +423,4 @@ details.bg>summary:focus-visible{outline:2px solid var(--gold);border-radius:12p
 .kt-det p{font-size:13px;margin:8px 0 0}
 .kt-det h5{font-size:12px;color:var(--mute);font-weight:500;margin:12px 0 6px}
 @media (max-width:520px){.kt-n b{font-size:12px}.kt-n small{font-size:10px;letter-spacing:-.02em}.kt-n{padding:3px 4px;border-radius:8px}}
+.bgin a{color:var(--kbi);text-decoration-color:color-mix(in srgb,var(--kbi) 40%,transparent);text-underline-offset:2px;font-size:12px}
